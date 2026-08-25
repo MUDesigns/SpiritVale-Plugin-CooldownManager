@@ -1,0 +1,189 @@
+:root {
+  font-family: "Nunito", "Segoe UI", Tahoma, sans-serif;
+  color: var(--text);
+  background: transparent !important;
+}
+
+* { box-sizing: border-box; }
+
+html,
+body,
+#app,
+.sv-hud-root {
+  margin: 0;
+  padding: 0;
+  width: fit-content;
+  height: fit-content;
+  overflow: visible;
+  background: transparent !important;
+}
+
+.hud {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.strip {
+  display: grid;
+  padding: 4px;
+  background: transparent;
+}
+
+.slot {
+  position: relative;
+}
+
+.slot.empty {
+  background: rgba(18, 21, 31, 0.35);
+  border-radius: 6px;
+}
+
+.icon {
+  position: relative;
+  border-radius: 6px;
+  background: rgba(18, 21, 31, 0.85);
+  border: 1px solid rgba(85, 183, 234, 0.45);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  transform-origin: bottom;
+  transform: scaleY(var(--cd, 0));
+  pointer-events: none;
+}
+
+.icon img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.icon .glyph[hidden] {
+  display: none !important;
+}
+
+.glyph {
+  position: relative;
+  z-index: 1;
+  font-weight: 800;
+  color: var(--gold);
+  text-shadow: 0 1px 2px #000;
+}
+
+.cd-text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 2px #000, 0 0 4px #000;
+  font-size: 0.85em;
+  pointer-events: none;
+}
+
+.status {
+  margin: 4px;
+  font-size: 0.72rem;
+  color: #9aa3b8;
+}
+
+.config {
+  width: 360px;
+  max-height: 720px;
+  overflow: auto;
+  padding: 12px 14px;
+  background: var(--bg0);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.config header h1 { margin: 0 0 4px; font-size: 0.95rem; color: var(--gold); }
+.config header p,
+.note, .section, .foot, .empty {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.section { margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.toggle, .layout, .accent, .track, .arrow, #btn-close, #btn-refresh {
+  font: 700 0.78rem/1 "Nunito", sans-serif;
+  color: #f4f7fb;
+  background: #2a3144;
+  border: 1px solid #3d4660;
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.toggle { width: 100%; margin-bottom: 8px; }
+.toggle.on { background: #1f6a46; border-color: #6ed6a0; }
+.toggle.off { background: #6a2a2a; border-color: #e07a6d; }
+.layout.on, .track.on, .accent { background: #1f6a46; border-color: #6ed6a0; }
+.track.off { background: #6a2a2a; border-color: #e07a6d; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+
+.slider {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.slider input { width: 100%; }
+
+.picker {
+  max-height: 280px;
+  overflow: auto;
+  background: #141820;
+  border-radius: 6px;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+
+.pick-row {
+  display: grid;
+  grid-template-columns: 26px 1fr 26px 26px 46px;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.pick-row img, .glyph-sm {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.glyph-sm {
+  display: grid;
+  place-items: center;
+  background: #1a1f2c;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.pick-name { font-size: 0.78rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pick-row.on .pick-name { color: var(--text); }
+
+.arrow { padding: 6px 0; }
+.arrow:disabled { opacity: 0.4; cursor: default; }
+.track { padding: 6px 0; }

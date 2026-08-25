@@ -1,0 +1,19 @@
+{
+  "name": "spiritvale-plugin-cooldownmanager",
+  "version": "0.2.7",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "pack": "node scripts/pack.mjs"
+  },
+  "dependencies": {
+    "@spiritvale/plugin-sdk": "file:../SpiritVale-Plugin-SDK"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
