@@ -1,7 +1,7 @@
 {
   "id": "local.spiritvale.cooldownmanager",
   "name": "Cooldown Manager",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "main": "index.html",
   "description": "Configurable skill cooldown strip with per-character picker and layout.",
   "catalogId": "spiritvale-plugin-cooldownmanager",
